@@ -5,9 +5,27 @@
   --foreground: #17261f;
   --forest: #182b22;
   --forest-light: #284235;
+  --canopy: #182b22;
+  --canopy-light: #243c30;
+  --ivory: #f7f4ee;
+  --card: #ffffff;
   --sand: #ede7da;
   --gold: #b89356;
   --muted: #5c665e;
+}
+
+.dark {
+  --background: #0d1712;
+  --foreground: #f2ede2;
+  --forest: #f3eee3;
+  --forest-light: #2a4638;
+  --canopy: #101e17;
+  --canopy-light: #1a2d23;
+  --ivory: #f7f4ee;
+  --card: #13221b;
+  --sand: #122019;
+  --gold: #d2ad6d;
+  --muted: #9ba79d;
 }
 
 @theme inline {
@@ -15,6 +33,10 @@
   --color-foreground: var(--foreground);
   --color-forest: var(--forest);
   --color-forest-light: var(--forest-light);
+  --color-canopy: var(--canopy);
+  --color-canopy-light: var(--canopy-light);
+  --color-ivory: var(--ivory);
+  --color-card: var(--card);
   --color-sand: var(--sand);
   --color-gold: var(--gold);
   --color-muted: var(--muted);
@@ -45,4 +67,42 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.45s ease, color 0.45s ease;
+}
+
+/* Editorial hairlines & subtle film grain for Option B showcase */
+.bg-grain {
+  background-image: radial-gradient(rgba(184, 147, 86, 0.12) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Editorial masked line container */
+.editorial-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.editorial-highlight {
+  position: relative;
+  display: inline-block;
+}
+
+.editorial-highlight-rule {
+  position: absolute;
+  left: 0;
+  bottom: 0.04em;
+  height: 2px;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--gold), transparent 95%);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html.lenis,
+  html.lenis body {
+    scroll-behavior: auto !important;
+  }
 }

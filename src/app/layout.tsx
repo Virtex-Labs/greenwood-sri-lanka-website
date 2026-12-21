@@ -41,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${cormorant.variable} ${jakarta.variable} ${jetbrains.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground font-sans selection:bg-forest selection:text-background">
+      <body className="min-h-full flex flex-col bg-background text-foreground font-sans selection:bg-gold selection:text-canopy">
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

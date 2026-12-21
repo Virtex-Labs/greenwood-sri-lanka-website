@@ -15,6 +15,7 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       touchMultiplier: 1.5,
+      anchors: { offset: -64 },
     });
 
     lenis.on("scroll", ScrollTrigger.update);
